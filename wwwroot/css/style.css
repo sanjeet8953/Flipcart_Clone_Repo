@@ -1,0 +1,18 @@
+﻿.right-menu {
+   float:right;
+}
+.header {
+    background-color: #2735F5;
+    height: 70px;
+    border-top-left-radius: 15px;
+    color: white;
+}
+a {
+    color: white;
+}
+.ab .nav-link {
+    color: white !important;
+}
+img{
+
+}

@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width" />
+	<title>@ViewBag.Title</title>
+	<link rel="icon" type="image/png" href="@Url.Content("~/images/flipcart.png")" />
+	<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="~/css/style.css" rel="stylesheet" />
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+		<div class="container-fluid header">
+			<img width="75" src="~/images/flipkart-plus_8d85f4.png" class="ps-4" style="height : 20px;" />
+			<div class="mx-auto" style="width:50%">
+				<form class="d-flex" role="search">
+					<input class="form-control ms-4" type="search" placeholder="Search" aria-label="Search" oninput="liveSearch(this.value)">
+					<button class="btn btn-outline-success" type="submit">Search</button>
+				</form>
+			</div>
+
+			<div class="collapse navbar-collapse right-menu" id="navbarSupportedContent">
+				<ul class="navbar-nav ms-auto mb-2 mb-lg-0 ab">
+					<li class="nav-item">
+						<a class="nav-link active" aria-current="page" href="#">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#">Link</a>
+					</li>
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							Dropdown
+						</a>
+						<ul class="dropdown-menu">
+							<li><a class="dropdown-item" href="#">Action</a></li>
+							<li><a class="dropdown-item" href="#">Another action</a></li>
+							<li><hr class="dropdown-divider"></li>
+							<li><a class="dropdown-item" href="#">Something else here</a></li>
+						</ul>
+					</li>
+
+				</ul>
+
+			</div>
+		</div>
+	</nav>
+	<div>
+		@RenderBody()
+	</div>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+</body>
+</html>
+<script>
+	function livesearch(query){
+		const resultBox = document.getElementById("resultContainer");
+		if(!resultBox) return;
+		if(query.length < 2){
+			resultBox.innerHTML = "";
+			return;
+		}
+		fetch(`\Home\Search?term=${
+			encodeURIComponent(query)}`)
+			.then(Response => response.text())
+			.then(DataTransfer => {
+				resultBox.innerHTML = DataTransfer;
+			})
+			.catch(error =>{
+				console.error("search error :", error);
+			});
+	}
+</script>
